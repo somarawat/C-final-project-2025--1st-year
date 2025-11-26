@@ -1,0 +1,66 @@
+#include <stdio.h>
+
+struct Item {
+    char name[50];
+    int price;
+};
+
+int main() {
+    struct Item menu[5] = {
+        {"Burger", 50},
+        {"Pizza", 100},
+        {"Pasta", 80},
+        {"Sandwich", 40},
+        {"Coke", 20}
+    };
+
+    int choice;
+    int quantity;
+    int total = 0;
+    int i;
+
+    printf("********** FOOD ORDERING SYSTEM **********\n");
+
+    while (1) {
+        printf("\n-------------------------------------------\n");
+        printf("                  MENU                     \n");
+        printf("-------------------------------------------\n");
+
+        for (i = 0; i < 5; i++) {
+            printf("%d. %s  - Rs %d\n", i + 1, menu[i].name, menu[i].price);
+        }
+
+        printf("6. Checkout and Exit\n");
+
+        printf("\nEnter your choice (1-6): ");
+        scanf("%d", &choice);
+
+        if (choice == 6) {
+            printf("\n-------------------------------------------\n");
+            printf("Your Total Bill = Rs %d\n", total);
+            printf("Thank you for ordering!!\n");
+            printf("-------------------------------------------\n");
+            break;
+        }
+
+        if (choice < 1 || choice > 6) {
+            printf("Invalid option... please choose again.\n");
+            continue;
+        }
+
+        printf("Enter quantity for %s: ", menu[choice - 1].name);
+        scanf("%d", &quantity);
+
+        if (quantity <= 0) {
+            printf("Please enter a valid quantity (greater than 0).\n");
+            continue;
+        }
+
+        total += (menu[choice - 1].price * quantity);
+
+        printf("%d x %s added to your order.\n", quantity, menu[choice - 1].name);
+        printf("Current total = Rs %d\n", total);
+    }
+
+    return 0;
+}
